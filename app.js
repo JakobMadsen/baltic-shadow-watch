@@ -183,7 +183,7 @@
     drawNSMap(c.id);
     document.querySelectorAll(".ns-card").forEach(el => el.classList.toggle("active", el.dataset.ns === c.id));
     nsSel.innerHTML = `
-      <img src="${c.img || "img/bornholm_2022.jpg"}" alt="Radar contact ${c.time}" data-zoom="1" data-cap="${c.time} (${c.rel}) · ${c.dist_km} km from ${c.site} · Est. ${c.L} m (${c.L5}–${c.L95} m) · ${c.cov_pct}% AIS coverage">
+      <img src="${c.img || "img/ns_chip_0.jpg"}" alt="Radar contact ${c.time}" data-zoom="1" data-cap="${c.time} (${c.rel}) · ${c.dist_km} km from ${c.site} · Est. ${c.L} m (${c.L5}–${c.L95} m) · ${c.cov_pct}% AIS coverage">
       <div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
           <span class="tag ${c.dist_km <= 30 ? "mag" : "amber"}">${c.dist_km} km from ${c.site}</span>
@@ -199,7 +199,7 @@
 
   nsGrid.innerHTML = ns.contacts.map(c => `
     <article class="ns-card" data-ns="${c.id}">
-      <img src="${c.img || "img/bornholm_2022.jpg"}" alt="Radar ${c.time}" loading="lazy">
+      <img src="${c.img || "img/ns_chip_0.jpg"}" alt="Radar ${c.time}" loading="lazy">
       <div class="ns-card-body">
         <strong>${c.dist_km} km · ${c.site}</strong>
         <div>${c.time.slice(5, 16)}</div>
