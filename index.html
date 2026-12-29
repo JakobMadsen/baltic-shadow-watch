@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Baltic Shadow Watch — Satellite Maritime Intelligence</title>
+  <meta name="description" content="Independent test showcase using public Sentinel-1 radar, Sentinel-2 optical imagery, and Danish AIS data to detect dark vessels, flag AIS spoofing, and examine historic maritime dates.">
+  <meta name="theme-color" content="#050b13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">Baltic Shadow Watch</div>
+          <div class="brand-sub">Satellite &amp; AIS Test Lab</div>
+        </div>
+      </div>
+
+      <nav class="tabs-desktop" role="tablist" aria-label="Main sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dark">01 · Dark Vessels</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="spoofing">02 · AIS Spoofing &amp; UNITY</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="events">03 · Key Dates</button>
+      </nav>
+
+      <span class="badge-pill">Open Data · Test Preview</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-dark" class="tab-panel active" role="tabpanel">
+      <div class="hero">
+        <img class="hero-bg" src="img/hero.jpg" alt="" aria-hidden="true">
+        <div class="hero-content">
+          <span class="eyebrow">01 · Dark Vessel Detection</span>
+          <h1>Ships visible from space.<br>Invisible on AIS.</h1>
+          <p class="lead">
+            When a vessel turns off its transponder, all-weather satellite radar and optical imagery still see steel on the water — while our hazard filter strips out skerries, buoys, and small rocks automatically.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val green">100%</div>
+          <div class="kpi-lbl">Recall on vessels ≥80 m in blind Skagerrak radar &amp; optical tests</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mag">9 / 9</div>
+          <div class="kpi-lbl">Finnish skerries filtered out (within 4–18 m) with 0 real ships lost</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val cyan">1,514</div>
+          <div class="kpi-lbl">Persistent coastal hazards mapped automatically from past dates</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val amber">0</div>
+          <div class="kpi-lbl">False alarms on the locked Skagerrak radar blind test</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Before vs. after the coastal hazard filter</h2>
+          <p>Tap the image to zoom in. None of these test dates were ever used to build the hazard list.</p>
+        </div>
+        <div class="card">
+          <img class="card-img" src="img/blindtest_en.jpg" alt="Blind tests in Gulf of Finland and Skagerrak" data-zoom="1" data-cap="Gulf of Finland (optical, 30 May 2026): 9 of 9 tiny skerries removed, 1 of 1 cargo ship retained. Skagerrak (radar, 20 May 2025): 6 of 6 AIS vessels ≥80 m detected with 0 false alarms.">
+          <p class="caption">
+            <strong>Left — Gulf of Finland (optical):</strong> Small islets slipped past standard cloud/land masks. Cross-checking past dates flagged all 9 as permanent fixtures (magenta ✕) while keeping the real cargo vessel (green).<br>
+            <strong>Right — Skagerrak (all-weather radar):</strong> 6 of 6 real vessels matched independent AIS tracks with zero false alarms.
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Unmatched contacts in Danish waters</h2>
+          <p>Real radar echoes where nearby vessels were clearly heard on AIS, yet these ships transmitted no signal. Indicators for review — never proof of intent.</p>
+        </div>
+        <div class="case-grid three">
+          <article class="case-card">
+            <img src="img/langeland.jpg" alt="Unmatched vessel off Langeland" loading="lazy" data-zoom="1" data-cap="Radar overview south of Langeland showing a vessel without AIS alongside active traffic.">
+            <div class="case-body">
+              <span class="tag mag">No AIS signal</span>
+              <h3>South of Langeland</h3>
+              <p>A crisp radar echo moving through a busy strait where surrounding commercial traffic broadcasts normally on AIS.</p>
+              <div class="caveat">All-weather Sentinel-1 radar capture.</div>
+            </div>
+          </article>
+          <article class="case-card">
+            <img src="img/jan14_chip.jpg" alt="14 January 2025 radar closeup" loading="lazy" data-zoom="1" data-cap="Close-up radar echo on 14 January 2025, 06:41 local time, ahead of Danish patrol vessel P521.">
+            <div class="case-body">
+              <span class="tag mag">Unnamed call sign</span>
+              <h3>14 Jan 2025 · Great Belt</h3>
+              <p>A radar contact tracking ~4 km ahead of Danish patrol vessel <span class="mono">P521</span> while broadcasting only a bare call sign (<span class="mono">RS62CP</span>) with no vessel name.</p>
+              <div class="caveat">Public AIS + radar correlation; see Tab 03 for full track.</div>
+            </div>
+          </article>
+          <article class="case-card">
+            <img src="img/may7_chip.jpg" alt="7 May 2025 dark vessel closeup" loading="lazy" data-zoom="1" data-cap="Radar echo on 7 May 2025 at 19:01 local time, no matching AIS transponder.">
+            <div class="case-body">
+              <span class="tag mag">No AIS signal</span>
+              <h3>7 May 2025 · Danish Straits</h3>
+              <p>Clear solitary vessel echo recorded ~4 km from an active AIS-tracked ship during calm radar conditions.</p>
+              <div class="caveat">No public source identifies this vessel.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-spoofing" class="tab-panel" role="tabpanel">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow mag">02 · Identity &amp; Spoofing Detection</span>
+          <h1>When the ship doesn’t match what it claims to be.</h1>
+          <p class="lead">
+            From a single satellite pass, our system independently estimates vessel length, beam, type, draft, and speed — and cross-checks its visual signature across years, even when a ship changes names and flags.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">
+          <span class="tag red">Confirmed EU &amp; UK Sanctioned</span>
+          <span>Tanker UNITY · IMO <span class="mono">9388792</span> (245 × 42 m)</span>
+        </div>
+        <p>
+          <strong>Verified:</strong> <em>UNITY</em> is formally designated as part of Russia’s “shadow fleet” under both the <strong>European Union sanctions list (25 Feb 2025)</strong> and the <strong>United Kingdom sanctions list (24 Feb 2025)</strong>, as well as Switzerland, Canada, Australia, and New Zealand. Previously known as <em>BEKS SWAN</em> and <em>MARCH</em>, it changed MMSI numbers and flags repeatedly — including two invalid flag codes (<span class="mono">442</span> and <span class="mono">641</span>) — and was later detained in Murmansk in August 2025 over unpaid crew wages and expired documentation.
+        </p>
+        <div class="sources">
+          <a href="https://maritime-executive.com/article/russian-authorities-detained-sanctioned-tanker-for-unpaid-crew-wages" target="_blank" rel="noopener">Maritime Executive ↗</a>
+          <a href="https://war-sanctions.gur.gov.ua/en/transport/ships/188" target="_blank" rel="noopener">Sanctions Record (IMO 9388792) ↗</a>
+          <a href="https://www.vesselfinder.com/vessels/details/9388792" target="_blank" rel="noopener">VesselFinder ↗</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val cyan">±2.3 m</div>
+          <div class="kpi-lbl">Median length error on unseen ships (optical + radar combined)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val cyan">±0.3 kn</div>
+          <div class="kpi-lbl">Median speed error on radar from wake displacement</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val green">80%</div>
+          <div class="kpi-lbl">Vessel-type accuracy (<strong>97%</strong> when confidence ≥90%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val mag">Top 1.2%</div>
+          <div class="kpi-lbl">Where UNITY ranks matching itself across new names &amp; flags</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>UNITY tracked across 6 MMSI numbers &amp; 3 names (2022–2025)</h2>
+          <p>Swipe sideways on mobile. Red border = invalid flag prefix. <strong>UNITY was strictly held out of all training</strong> — every estimate below is completely blind.</p>
+        </div>
+        <div class="strip-toggle" role="group" aria-label="Sensor filter">
+          <button class="pill-btn active" data-unity="s2">Optical passes (7)</button>
+          <button class="pill-btn" data-unity="s1">Radar passes (9)</button>
+        </div>
+        <div id="unity-strip" class="unity-strip"></div>
+      </div>
+
+      <div class="section">
+        <div class="two-col even">
+          <div class="card">
+            <img class="card-img" src="img/unity_reid_en.png" alt="UNITY cross-identity distance chart" data-zoom="1" data-cap="Optical signatures place UNITY across different names and flags much closer to itself (green) than to 55 other same-size tankers (amber) or the random fleet (grey). Radar alone cannot reliably separate identical tankers.">
+            <p class="caption">
+              <strong>Key takeaway:</strong> Optical imagery cleanly separates <em>UNITY</em> from 55 other 230–260 m tankers (<span class="mono">AUC 0.84</span>, Top 7.3% among tankers). Radar excels at verifying length, type, and speed — not fine-grained identity between near-twins.
+            </p>
+          </div>
+          <div class="card">
+            <img class="card-img" src="img/unity_heatmap_en.png" alt="UNITY optical match matrix" data-zoom="1" data-cap="Pairwise optical signature distances across all 7 UNITY passes (2023–2025). Even the hazy Nov 2025 pass under invalid flag 641 matches MARCH (2024) and BEKS SWAN (2023). Note: 1 May 2024 had a bright passing vessel next to the hull.">
+            <p class="caption">
+              Even the hazy November 2025 pass under invalid flag <span class="mono">641000041</span> matches <em>MARCH</em> (2024) and <em>BEKS SWAN</em> (2023) closely. Only the anchored 1 May 2024 frame had distortion from a passing ship right beside it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Interactive: How well does it catch fake AIS?</h2>
+          <p>Tap a spoofing scenario below (tested on 615 locked, unseen ships with both optical and radar passes).</p>
+        </div>
+        <div class="card">
+          <div class="spoof-tabs">
+            <button class="spoof-btn active" data-spoof="length">Fake length (±20%)</button>
+            <button class="spoof-btn" data-spoof="speed">Fake speed (±5 kn)</button>
+            <button class="spoof-btn" data-spoof="random">Borrowed random ship</button>
+            <button class="spoof-btn" data-spoof="sister">Identical sister ship</button>
+          </div>
+          <div id="spoof-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-events" class="tab-panel" role="tabpanel">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow amb">03 · Historic &amp; Notable Dates</span>
+          <h1>Looking back around Nord Stream &amp; Danish straits.</h1>
+          <p class="lead">
+            Independent radar sweeps of sensitive maritime windows using archived Sentinel-1 passes and historical Danish AIS logs. Unexplained contacts are presented transparently — as observations, never accusations.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <div class="callout-title">
+          <span class="tag amber">Nord Stream · Sep–Oct 2022</span>
+          <span>10 radar dates scanned around Bornholm</span>
+        </div>
+        <p>
+          Across <strong>10 Sentinel-1 passes (10 Sep – 6 Oct 2022)</strong> covering the four 26 September blast sites, <strong>385 echoes</strong> lacked a matching AIS track — of which <strong>17 had ≥80% confirmed AIS coverage</strong> (meaning other ships nearby were heard clearly). <strong>Two fell within 30 km of a blast site</strong>, and <strong>zero</strong> matched a sailing naval escort vessel.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="two-col">
+          <div class="ns-map-wrap">
+            <svg id="ns-map" viewBox="0 0 640 400" role="img" aria-label="Interactive Bornholm Nord Stream proximity map"></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+            <div class="section-head" style="margin:0">
+              <h2 style="font-size:21px">Selected radar contact</h2>
+              <p>Tap any dot on the map or any card below to inspect the actual radar echo.</p>
+            </div>
+            <div id="ns-selected" class="ns-selected-box"></div>
+            <div class="card" style="padding:14px">
+              <h3 style="font-size:14.5px;margin-bottom:4px">Closest highlights</h3>
+              <ul style="margin:0;padding-left:18px;font-size:13.2px;color:#c7d6e2;line-height:1.55">
+                <li><strong>17 Sep (9d before):</strong> ~30 m contact just <strong>11.7 km</strong> from NS1-A (100% AIS coverage).</li>
+                <li><strong>1 Oct (5d after):</strong> ~134 m contact <strong>16.6 km</strong> from NS2-A (95% AIS coverage).</li>
+                <li><strong>12 Sep (14d before):</strong> 182 m, 242 m &amp; 178 m contacts 33–46 km east of NS2-A.</li>
+                <li><strong>22 Sep (4d before):</strong> ~90 m contact 59.8 km west of NS2-B (100% AIS coverage).</li>
+              </ul>
+              <p class="caption" style="margin-top:8px">Note: Radar cannot tell a fishing boat, yacht, cable/survey vessel, or state vessel apart without corroborating intelligence.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="ns-grid" class="ns-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Notable passages in Danish waters (2025)</h2>
+          <p>Dates where public reporting or Danish patrol activity highlighted unusual transits through the Great Belt and Baltic approaches.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <img src="img/jan14_full.jpg" alt="14 January 2025 patrol escort plot and radar" loading="lazy" data-zoom="1" data-cap="14 January 2025: Unnamed signal RS62CP tracked ~4 km ahead of Danish patrol vessel P521, paired with 7 May 2025 unmatched echo.">
+            <div class="case-body">
+              <span class="tag amb">Escorted transit</span>
+              <h3>14 Jan 2025 · Unnamed call sign <span class="mono">RS62CP</span></h3>
+              <p>Danish patrol vessel <span class="mono">P521</span> shadowed an unnamed contact ~3.5–8 km ahead through the Great Belt for six hours. Satellite radar confirmed a distinct hull echo matching the track.</p>
+              <div class="caveat">Observed directly from public AIS + Sentinel-1 radar.</div>
+            </div>
+          </article>
+          <article class="case-card">
+            <img src="img/storebaelt_aug.jpg" alt="13 August 2025 Great Belt radar" loading="lazy" data-zoom="1" data-cap="13 August 2025, Great Belt: Unmatched vessel just north of the bridge with a Danish patrol vessel ~2 km away.">
+            <div class="case-body">
+              <span class="tag amb">Publicly reported</span>
+              <h3>13 Aug 2025 · Great Belt Bridge</h3>
+              <p>An unmatched radar echo passed just north of the bridge ~2 km from a Danish patrol vessel. <a href="https://nyheder.tv2.dk/samfund/2025-09-26-historie-om-russisk-krigsskib-gaar-verden-rundt" target="_blank" rel="noopener">TV 2 published photos</a> of Russian landing ship <em>Aleksandr Shabalin</em> under the bridge that day.</p>
+              <div class="caveat">Date and location match; radar length alone is too coarse to confirm identity.</div>
+            </div>
+          </article>
+          <article class="case-card">
+            <img src="img/gedser.jpg" alt="27 July 2025 Gedser radar" loading="lazy" data-zoom="1" data-cap="27 July 2025, between Gedser and Germany: ~104 m vessel without AIS flanked by Danish and German patrol craft.">
+            <div class="case-body">
+              <span class="tag mag">No AIS signal</span>
+              <h3>27 Jul 2025 · Gedser – Germany</h3>
+              <p>A ~104 m vessel with no AIS broadcast, moving along the same course 2–4 km from both a Danish patrol vessel and a German police craft.</p>
+              <div class="caveat">Could be a foreign naval vessel; no public source confirms identity.</div>
+            </div>
+          </article>
+          <article class="case-card">
+            <img src="img/known_dates_grid.jpg" alt="Grid of unmatched radar contacts on publicly noted transit dates" loading="lazy" data-zoom="1" data-cap="Sentinel-1 radar chips of unmatched contacts on Aug–Dec 2025 dates with publicly reported Russian naval transits through Danish straits.">
+            <div class="case-body">
+              <span class="tag cyan">Aug–Dec 2025 sweep</span>
+              <h3>14 unmatched echoes · Reported transit days</h3>
+              <p>A contact sheet of strong, unmatched radar echoes (90–167 m) collected across Danish straits on dates linked to publicly reported naval transits in late 2025.</p>
+              <div class="caveat">Exploratory catalog — individual contacts are unattributed.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs-mobile" role="tablist" aria-label="Main sections">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="dark">
+      <span class="tab-num">01</span><span>Dark<br>Vessels</span>
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="spoofing">
+      <span class="tab-num">02</span><span>AIS Spoof<br>&amp; UNITY</span>
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="events">
+      <span class="tab-num">03</span><span>Key<br>Dates</span>
+    </button>
+  </nav>
+
+  <footer>
+    <p><strong>Important notice:</strong> Independent experimental showcase using exploratory test data. All satellite matches and anomalies are <em>indicators for review</em> — never standalone proof of misconduct or attribution. Ordinary merchant vessels are not named; only EU/UK-sanctioned <em>UNITY</em> (IMO 9388792) and publicly reported naval transits are cited.</p>
+    <p><strong>Data attributions:</strong> Contains modified Copernicus Sentinel-1 &amp; Sentinel-2 data (European Space Agency, accessed via Microsoft Planetary Computer) · AIS vessel data from the Danish Maritime Authority (Søfartsstyrelsen).</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
