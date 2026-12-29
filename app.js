@@ -60,27 +60,65 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 
   const uStrip = document.getElementById("unity-strip");
+  const uTimeline = document.getElementById("unity-match-timeline");
+  function fmtDelta(v) { return (v > 0 ? `+${v}` : `${v}`) + " m"; }
+  function deltaCls(v, limOk, limWarn) {
+    const a = Math.abs(v);
+    return a <= limOk ? "" : (a <= limWarn ? "warn" : "bad");
+  }
   function renderUnity(mode) {
-    const list = (DATA.unity && DATA.unity[mode]) || [];
+    const u = DATA.unity || {};
+    const refL = u.ref_L || 245;
+    const refB = u.ref_B || 42;
+    const list = u[mode] || [];
     uStrip.innerHTML = list.map(c => {
-      const cap = `${c.date} · ${c.name} (${c.mmsi}, ${c.flag}) — Est. ${c.L_est}×${c.B_est} m, ${c.tanker_pct}% Tanker, ${c.V_est} kn`;
+      const dl = (c.dL !== undefined) ? c.dL : Math.round(c.L_est - refL);
+      const db = (c.dB !== undefined) ? c.dB : Math.round(c.B_est - refB);
+      const isOpt = mode === "s2";
+      const cls = c.verdict_cls || "partial";
+      const badgeLabel = c.verdict || (isOpt ? "Check" : "Size fit");
+      const scorePct = isOpt ? (c.match_tank_pct ?? 0) : c.tanker_pct;
+      const scoreDesc = isOpt
+        ? `Visual match vs. 55 tankers: <strong>${scorePct}%</strong>`
+        : `Tanker likelihood: <strong>${c.tanker_pct}%</strong>`;
+      const cap = `${c.date} · ${c.name} (${c.mmsi}, ${c.flag}) — Measured ${c.L_est}×${c.B_est} m vs. official UNITY ${refL}×${refB} m (ΔL ${fmtDelta(dl)}, ΔB ${fmtDelta(db)}) · ${badgeLabel}`;
       return `
         <article class="u-card ${c.invalid ? "invalid" : ""}">
           <img src="${c.img}" alt="${c.name} ${c.date}" loading="lazy" data-zoom="1" data-cap="${cap}">
           <div class="u-meta">
-            <div class="u-date">${c.date} · ${c.sensor}</div>
+            <div class="u-top-row">
+              <span class="u-date">${c.date}</span>
+              <span class="match-pill ${cls}">${badgeLabel}</span>
+            </div>
             <div class="u-name">${c.name}</div>
             <div class="u-flag">${c.flag} · <span class="mono">${c.mmsi}</span></div>
             <div class="u-stats">
-              <span>Est: ${c.L_est}×${c.B_est} m · ${c.tanker_pct}% Tanker</span>
-              <span>Speed: ${c.V_est} kn (AIS ${c.V_ais})</span>
-              ${c.note && c.note !== "Clear view" ? `<span style="color:#fcd34d">${c.note}</span>` : ""}
+              <span>L: <strong>${Math.round(c.L_est)} m</strong> vs ${refL} m <span class="u-delta ${deltaCls(dl, 10, 25)}">(${fmtDelta(dl)})</span></span>
+              <span>B: <strong>${Math.round(c.B_est)} m</strong> vs ${refB} m <span class="u-delta ${deltaCls(db, 4, 8)}">(${fmtDelta(db)})</span></span>
+              <span>Type: <strong>${c.tanker_pct}% Tanker</strong> · Spd: ${c.V_est} vs ${c.V_ais} kn</span>
+              <span style="margin-top:2px">${scoreDesc}</span>
+              <div class="u-score-bar"><div class="u-score-fill ${cls}" style="width:${Math.max(4, Math.min(100, scorePct))}%"></div></div>
+              ${c.note && c.note !== "Clear view" ? `<span style="color:#fcd34d;margin-top:2px">${c.note}</span>` : ""}
             </div>
           </div>
         </article>`;
     }).join("");
   }
+  function renderUnityTimeline() {
+    if (!uTimeline || !DATA.unity || !DATA.unity.s2) return;
+    uTimeline.innerHTML = DATA.unity.s2.map(c => {
+      const cls = c.verdict_cls || "partial";
+      const val = cls === "miss" ? "Disturbed" : `${c.match_tank_pct}%`;
+      const shortDate = c.date.slice(0, 7);
+      return `<div class="tp ${cls}">
+        <div>${shortDate} · ${c.name.split(" ")[0]}</div>
+        <strong>${val}</strong>
+        <div style="font-size:9.8px;color:#b9ccd9">L ${Math.round(c.L_est)} vs 245 m</div>
+      </div>`;
+    }).join("");
+  }
   renderUnity("s2");
+  renderUnityTimeline();
   document.querySelectorAll(".strip-toggle .pill-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".strip-toggle .pill-btn").forEach(b => b.classList.remove("active"));

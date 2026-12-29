@@ -14,7 +14,14 @@ window.SHOWCASE = {
         "V_est": 11.8,
         "V_ais": 11.7,
         "tanker_pct": 96,
-        "note": "Clear view"
+        "note": "Clear view",
+        "dL": -2,
+        "dB": 1,
+        "match_tank_pct": 96,
+        "match_fleet_pct": 92,
+        "match_tank_id16": 87,
+        "verdict": "Strong match",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s2_1.jpg",
@@ -29,7 +36,14 @@ window.SHOWCASE = {
         "V_est": 12.9,
         "V_ais": 7.8,
         "tanker_pct": 87,
-        "note": "Through haze/cloud"
+        "note": "Through haze/cloud",
+        "dL": -3,
+        "dB": -2,
+        "match_tank_pct": 78,
+        "match_fleet_pct": 79,
+        "match_tank_id16": 91,
+        "verdict": "Moderate",
+        "verdict_cls": "partial"
       },
       {
         "img": "img/unity_s2_2.jpg",
@@ -44,7 +58,14 @@ window.SHOWCASE = {
         "V_est": 7.1,
         "V_ais": 0.0,
         "tanker_pct": 44,
-        "note": "Passing vessel close to hull"
+        "note": "Passing vessel close to hull",
+        "dL": -87,
+        "dB": -17,
+        "match_tank_pct": 76,
+        "match_fleet_pct": 28,
+        "match_tank_id16": 38,
+        "verdict": "Disturbed",
+        "verdict_cls": "miss"
       },
       {
         "img": "img/unity_s2_3.jpg",
@@ -59,7 +80,14 @@ window.SHOWCASE = {
         "V_est": 11.4,
         "V_ais": 11.5,
         "tanker_pct": 74,
-        "note": "Clear view"
+        "note": "Clear view",
+        "dL": -3,
+        "dB": -1,
+        "match_tank_pct": 95,
+        "match_fleet_pct": 92,
+        "match_tank_id16": 93,
+        "verdict": "Strong match",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s2_4.jpg",
@@ -74,7 +102,14 @@ window.SHOWCASE = {
         "V_est": 12.2,
         "V_ais": 12.5,
         "tanker_pct": 93,
-        "note": "Clear view"
+        "note": "Clear view",
+        "dL": -7,
+        "dB": -1,
+        "match_tank_pct": 96,
+        "match_fleet_pct": 92,
+        "match_tank_id16": 98,
+        "verdict": "Strong match",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s2_5.jpg",
@@ -89,7 +124,14 @@ window.SHOWCASE = {
         "V_est": 7.7,
         "V_ais": 0.2,
         "tanker_pct": 89,
-        "note": "Clear view"
+        "note": "Clear view",
+        "dL": 3,
+        "dB": 0,
+        "match_tank_pct": 96,
+        "match_fleet_pct": 92,
+        "match_tank_id16": 98,
+        "verdict": "Strong match",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s2_6.jpg",
@@ -104,7 +146,14 @@ window.SHOWCASE = {
         "V_est": 11.1,
         "V_ais": 10.6,
         "tanker_pct": 77,
-        "note": "Through haze/cloud"
+        "note": "Through haze/cloud",
+        "dL": 2,
+        "dB": -2,
+        "match_tank_pct": 98,
+        "match_fleet_pct": 92,
+        "match_tank_id16": 87,
+        "verdict": "Strong match",
+        "verdict_cls": "good"
       }
     ],
     "s1": [
@@ -120,7 +169,11 @@ window.SHOWCASE = {
         "B_est": 36.0,
         "V_est": 11.4,
         "V_ais": 9.8,
-        "tanker_pct": 89
+        "tanker_pct": 89,
+        "dL": -34,
+        "dB": -6,
+        "verdict": "Partial fit",
+        "verdict_cls": "partial"
       },
       {
         "img": "img/unity_s1_1.jpg",
@@ -134,7 +187,11 @@ window.SHOWCASE = {
         "B_est": 36.0,
         "V_est": 7.4,
         "V_ais": 11.7,
-        "tanker_pct": 22
+        "tanker_pct": 22,
+        "dL": 4,
+        "dB": -6,
+        "verdict": "Weak fit",
+        "verdict_cls": "miss"
       },
       {
         "img": "img/unity_s1_3.jpg",
@@ -148,7 +205,11 @@ window.SHOWCASE = {
         "B_est": 41.0,
         "V_est": 6.0,
         "V_ais": 5.5,
-        "tanker_pct": 98
+        "tanker_pct": 98,
+        "dL": -6,
+        "dB": -1,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s1_5.jpg",
@@ -162,7 +223,11 @@ window.SHOWCASE = {
         "B_est": 39.0,
         "V_est": 11.2,
         "V_ais": 8.3,
-        "tanker_pct": 88
+        "tanker_pct": 88,
+        "dL": -11,
+        "dB": -3,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s1_6.jpg",
@@ -176,7 +241,11 @@ window.SHOWCASE = {
         "B_est": 37.0,
         "V_est": 11.4,
         "V_ais": 11.3,
-        "tanker_pct": 52
+        "tanker_pct": 52,
+        "dL": -11,
+        "dB": -5,
+        "verdict": "Partial fit",
+        "verdict_cls": "partial"
       },
       {
         "img": "img/unity_s1_8.jpg",
@@ -190,7 +259,11 @@ window.SHOWCASE = {
         "B_est": 37.0,
         "V_est": 8.9,
         "V_ais": 7.0,
-        "tanker_pct": 89
+        "tanker_pct": 89,
+        "dL": -21,
+        "dB": -5,
+        "verdict": "Partial fit",
+        "verdict_cls": "partial"
       },
       {
         "img": "img/unity_s1_9.jpg",
@@ -204,7 +277,11 @@ window.SHOWCASE = {
         "B_est": 43.0,
         "V_est": 7.2,
         "V_ais": 15.4,
-        "tanker_pct": 97
+        "tanker_pct": 97,
+        "dL": 2,
+        "dB": 1,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s1_10.jpg",
@@ -218,7 +295,11 @@ window.SHOWCASE = {
         "B_est": 40.0,
         "V_est": 12.2,
         "V_ais": 14.1,
-        "tanker_pct": 91
+        "tanker_pct": 91,
+        "dL": -2,
+        "dB": -2,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s1_11.jpg",
@@ -232,7 +313,11 @@ window.SHOWCASE = {
         "B_est": 43.0,
         "V_est": 7.0,
         "V_ais": 9.2,
-        "tanker_pct": 99
+        "tanker_pct": 99,
+        "dL": 4,
+        "dB": 1,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       },
       {
         "img": "img/unity_s1_12.jpg",
@@ -246,7 +331,11 @@ window.SHOWCASE = {
         "B_est": 39.0,
         "V_est": 12.0,
         "V_ais": 6.5,
-        "tanker_pct": 87
+        "tanker_pct": 87,
+        "dL": -8,
+        "dB": -3,
+        "verdict": "Size & type fit",
+        "verdict_cls": "good"
       }
     ],
     "optical_top_pct": 1.2,
@@ -254,7 +343,11 @@ window.SHOWCASE = {
     "optical_auc_tank": 0.84,
     "optical_id16_auc_tank": 0.83,
     "n_ref_s2": 942,
-    "n_tank_s2": 55
+    "n_tank_s2": 55,
+    "ref_L": 245,
+    "ref_B": 42,
+    "ref_type": "Tanker",
+    "optical_auc_fleet_id16": 0.86
   },
   "nordstream": {
     "sites": [

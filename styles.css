@@ -232,12 +232,44 @@ h3 { font-family: var(--font-display); font-size: 17px; margin: 0 0 6px; }
 .u-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; scroll-snap-align: start; }
 .u-card.invalid { border-color: var(--red); box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35); }
 .u-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; cursor: zoom-in; background: #040910; }
-.u-meta { padding: 10px 12px; font-size: 12.3px; }
-.u-date { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.u-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin: 2px 0; }
-.u-flag { font-size: 11.8px; color: #c7d6e2; margin-bottom: 6px; }
+.u-meta { padding: 10px 12px; font-size: 12.1px; display: flex; flex-direction: column; gap: 3px; }
+.u-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+.u-date { font-family: var(--font-mono); font-size: 10.6px; color: var(--muted); }
+.u-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin: 1px 0; }
+.u-flag { font-size: 11.4px; color: #c7d6e2; margin-bottom: 3px; }
 .u-card.invalid .u-flag { color: #fca5a5; font-weight: 600; }
-.u-stats { font-family: var(--font-mono); font-size: 11px; color: #cfe2ea; border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 2px; }
+.u-stats { font-family: var(--font-mono); font-size: 10.8px; color: #cfe2ea; border-top: 1px solid var(--line); padding-top: 6px; display: grid; gap: 3px; }
+.u-delta { color: #86efac; font-weight: 600; }
+.u-delta.warn { color: #fcd34d; }
+.u-delta.bad { color: #fca5a5; }
+.u-score-bar { height: 5px; border-radius: 999px; background: #14263b; overflow: hidden; margin-top: 3px; }
+.u-score-fill { height: 100%; border-radius: 999px; }
+.u-score-fill.good { background: var(--green); }
+.u-score-fill.partial { background: var(--amber); }
+.u-score-fill.miss { background: var(--red); }
+
+.ref-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  background: rgba(16, 32, 51, 0.7); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 12px; font-size: 12.8px; color: #d3e0ea;
+}
+.ref-specs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-mono); font-size: 12px; color: var(--text); }
+.scorecard { display: flex; flex-direction: column; gap: 12px; }
+.gauge-box { background: rgba(6, 13, 22, 0.72); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.gauge-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: var(--text); }
+.gauge-track { position: relative; height: 12px; border-radius: 999px; background: #14263b; overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 999px; }
+.gauge-fill.good { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.gauge-fill.partial { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.gauge-fill.miss { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+.gauge-mark { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.65); }
+.gauge-scale { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.timeline-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px; margin-top: 2px; }
+.tp { border-radius: 9px; padding: 7px 8px; border: 1px solid var(--line); background: rgba(16, 32, 51, 0.55); font-family: var(--font-mono); font-size: 10.6px; }
+.tp.good { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.10); }
+.tp.partial { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.10); }
+.tp.miss { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.10); }
+.tp strong { display: block; font-size: 12px; color: var(--text); margin-top: 1px; }
 
 .spoof-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .spoof-btn {
