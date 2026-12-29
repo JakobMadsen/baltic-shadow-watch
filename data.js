@@ -282,7 +282,7 @@ window.SHOWCASE = {
     "contacts": [
       {
         "id": "ns-0",
-        "img": null,
+        "img": "img/ns_chip_0.jpg",
         "time": "2022-09-17 16:37 UTC",
         "rel": "9d before blasts",
         "lat": 55.45,
@@ -298,7 +298,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-1",
-        "img": null,
+        "img": "img/ns_chip_1.jpg",
         "time": "2022-10-01 05:08 UTC",
         "rel": "5d after blasts",
         "lat": 54.74,
@@ -314,7 +314,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-2",
-        "img": null,
+        "img": "img/ns_chip_2.jpg",
         "time": "2022-09-12 05:17 UTC",
         "rel": "14d before blasts",
         "lat": 54.74,
@@ -330,7 +330,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-3",
-        "img": null,
+        "img": "img/ns_chip_3.jpg",
         "time": "2022-09-12 05:16 UTC",
         "rel": "14d before blasts",
         "lat": 55.75,
@@ -346,7 +346,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-4",
-        "img": null,
+        "img": "img/ns_chip_4.jpg",
         "time": "2022-09-10 16:45 UTC",
         "rel": "16d before blasts",
         "lat": 55.91,
@@ -362,7 +362,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-5",
-        "img": null,
+        "img": "img/ns_chip_5.jpg",
         "time": "2022-10-06 05:16 UTC",
         "rel": "10d after blasts",
         "lat": 55.9,
@@ -378,7 +378,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-6",
-        "img": null,
+        "img": "img/ns_chip_6.jpg",
         "time": "2022-09-10 16:45 UTC",
         "rel": "16d before blasts",
         "lat": 54.52,
@@ -394,7 +394,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-7",
-        "img": null,
+        "img": "img/ns_chip_7.jpg",
         "time": "2022-09-12 05:17 UTC",
         "rel": "14d before blasts",
         "lat": 55.12,
@@ -410,7 +410,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-8",
-        "img": null,
+        "img": "img/ns_chip_8.jpg",
         "time": "2022-09-12 05:17 UTC",
         "rel": "14d before blasts",
         "lat": 55.13,
@@ -426,7 +426,7 @@ window.SHOWCASE = {
       },
       {
         "id": "ns-9",
-        "img": null,
+        "img": "img/ns_chip_9.jpg",
         "time": "2022-09-24 05:16 UTC",
         "rel": "2d before blasts",
         "lat": 56.07,
