@@ -17,11 +17,9 @@ window.SHOWCASE = {
         "note": "Clear view",
         "dL": -2,
         "dB": 1,
-        "match_tank_pct": 96,
-        "match_fleet_pct": 92,
-        "match_tank_id16": 87,
-        "verdict": "Strong match",
-        "verdict_cls": "good"
+        "verdict": "Top 10",
+        "verdict_cls": "good",
+        "rank": 7
       },
       {
         "img": "img/unity_s2_1.jpg",
@@ -39,11 +37,9 @@ window.SHOWCASE = {
         "note": "Through haze/cloud",
         "dL": -3,
         "dB": -2,
-        "match_tank_pct": 78,
-        "match_fleet_pct": 79,
-        "match_tank_id16": 91,
-        "verdict": "Moderate",
-        "verdict_cls": "partial"
+        "verdict": "Haze",
+        "verdict_cls": "partial",
+        "rank": 346
       },
       {
         "img": "img/unity_s2_2.jpg",
@@ -61,11 +57,9 @@ window.SHOWCASE = {
         "note": "Passing vessel close to hull",
         "dL": -87,
         "dB": -17,
-        "match_tank_pct": 76,
-        "match_fleet_pct": 28,
-        "match_tank_id16": 38,
         "verdict": "Disturbed",
-        "verdict_cls": "miss"
+        "verdict_cls": "miss",
+        "rank": 1823
       },
       {
         "img": "img/unity_s2_3.jpg",
@@ -83,11 +77,9 @@ window.SHOWCASE = {
         "note": "Clear view",
         "dL": -3,
         "dB": -1,
-        "match_tank_pct": 95,
-        "match_fleet_pct": 92,
-        "match_tank_id16": 93,
-        "verdict": "Strong match",
-        "verdict_cls": "good"
+        "verdict": "Top 10",
+        "verdict_cls": "good",
+        "rank": 5
       },
       {
         "img": "img/unity_s2_4.jpg",
@@ -105,11 +97,9 @@ window.SHOWCASE = {
         "note": "Clear view",
         "dL": -7,
         "dB": -1,
-        "match_tank_pct": 96,
-        "match_fleet_pct": 92,
-        "match_tank_id16": 98,
-        "verdict": "Strong match",
-        "verdict_cls": "good"
+        "verdict": "Top 10",
+        "verdict_cls": "good",
+        "rank": 1
       },
       {
         "img": "img/unity_s2_5.jpg",
@@ -127,11 +117,9 @@ window.SHOWCASE = {
         "note": "Clear view",
         "dL": 3,
         "dB": 0,
-        "match_tank_pct": 96,
-        "match_fleet_pct": 92,
-        "match_tank_id16": 98,
-        "verdict": "Strong match",
-        "verdict_cls": "good"
+        "verdict": "Top 10",
+        "verdict_cls": "good",
+        "rank": 4
       },
       {
         "img": "img/unity_s2_6.jpg",
@@ -149,11 +137,9 @@ window.SHOWCASE = {
         "note": "Through haze/cloud",
         "dL": 2,
         "dB": -2,
-        "match_tank_pct": 98,
-        "match_fleet_pct": 92,
-        "match_tank_id16": 87,
-        "verdict": "Strong match",
-        "verdict_cls": "good"
+        "verdict": "Haze",
+        "verdict_cls": "partial",
+        "rank": 249
       }
     ],
     "s1": [
@@ -338,16 +324,12 @@ window.SHOWCASE = {
         "verdict_cls": "good"
       }
     ],
-    "optical_top_pct": 1.2,
-    "optical_tank_pct": 7.3,
-    "optical_auc_tank": 0.84,
-    "optical_id16_auc_tank": 0.83,
     "n_ref_s2": 942,
     "n_tank_s2": 55,
     "ref_L": 245,
     "ref_B": 42,
     "ref_type": "Tanker",
-    "optical_auc_fleet_id16": 0.86
+    "n_rank": 3419
   },
   "nordstream": {
     "sites": [
@@ -374,22 +356,6 @@ window.SHOWCASE = {
     ],
     "contacts": [
       {
-        "id": "ns-0",
-        "img": "img/ns_chip_0.jpg",
-        "time": "2022-09-17 16:37 UTC",
-        "rel": "9d before blasts",
-        "lat": 55.45,
-        "lon": 15.8,
-        "dist_km": 11.7,
-        "site": "NS1-A",
-        "L": 30,
-        "L5": 18,
-        "L95": 101,
-        "B": 9,
-        "cov_pct": 100,
-        "n_ais_nearby": 234
-      },
-      {
         "id": "ns-1",
         "img": "img/ns_chip_1.jpg",
         "time": "2022-10-01 05:08 UTC",
@@ -403,7 +369,8 @@ window.SHOWCASE = {
         "L95": 170,
         "B": 20,
         "cov_pct": 95,
-        "n_ais_nearby": 452
+        "n_ais_nearby": 452,
+        "note": "Probably the Danish frigate Absalon"
       },
       {
         "id": "ns-2",
@@ -419,7 +386,8 @@ window.SHOWCASE = {
         "L95": 231,
         "B": 28,
         "cov_pct": 80,
-        "n_ais_nearby": 535
+        "n_ais_nearby": 535,
+        "note": "We think this is a NATO ship"
       },
       {
         "id": "ns-3",
@@ -499,7 +467,8 @@ window.SHOWCASE = {
         "L95": 293,
         "B": 36,
         "cov_pct": 96,
-        "n_ais_nearby": 374
+        "n_ais_nearby": 374,
+        "note": "We think this is a NATO ship"
       },
       {
         "id": "ns-8",
@@ -515,7 +484,8 @@ window.SHOWCASE = {
         "L95": 243,
         "B": 28,
         "cov_pct": 95,
-        "n_ais_nearby": 360
+        "n_ais_nearby": 360,
+        "note": "We think this is a NATO ship"
       },
       {
         "id": "ns-9",
@@ -535,8 +505,8 @@ window.SHOWCASE = {
       }
     ],
     "total_scenes": 10,
-    "total_unknown": 385,
-    "total_good_cov": 19,
-    "within_30km": 2
+    "total_unknown": 384,
+    "total_good_cov": 18,
+    "within_30km": 1
   }
 };

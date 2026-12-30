@@ -26,7 +26,7 @@
       title: "Identical sister ship",
       desc: "A ship impersonates another tanker or cargo ship of almost the exact same length, beam, and type.",
       f1: 3, f5: 14, auc: "0.63",
-      note: "Size & type checks alone cannot catch twins — here our optical visual-signature check steps in (e.g., UNITY ranked Top 7.3% among 55 same-size tankers).",
+      note: "Size & type checks alone cannot catch twins — here our optical visual-signature check helps on clear days (UNITY’s four clear photos ranked 1, 4, 5 and 7 among 3,419 photos of large tankers).",
       color: "#f59e0b"
     }
   };
@@ -77,9 +77,9 @@
       const isOpt = mode === "s2";
       const cls = c.verdict_cls || "partial";
       const badgeLabel = c.verdict || (isOpt ? "Check" : "Size fit");
-      const scorePct = isOpt ? (c.match_tank_pct ?? 0) : c.tanker_pct;
+      const scorePct = c.tanker_pct;
       const scoreDesc = isOpt
-        ? `Visual match vs. 55 tankers: <strong>${scorePct}%</strong>`
+        ? `Rank: <strong>${c.rank.toLocaleString("en")}</strong> of 3,419 tanker photos`
         : `Tanker likelihood: <strong>${c.tanker_pct}%</strong>`;
       const cap = `${c.date} · ${c.name} (${c.mmsi}, ${c.flag}) — Measured ${c.L_est}×${c.B_est} m vs. official UNITY ${refL}×${refB} m (ΔL ${fmtDelta(dl)}, ΔB ${fmtDelta(db)}) · ${badgeLabel}`;
       return `
@@ -97,7 +97,7 @@
               <span>B: <strong>${Math.round(c.B_est)} m</strong> vs ${refB} m <span class="u-delta ${deltaCls(db, 4, 8)}">(${fmtDelta(db)})</span></span>
               <span>Type: <strong>${c.tanker_pct}% Tanker</strong> · Spd: ${c.V_est} vs ${c.V_ais} kn</span>
               <span style="margin-top:2px">${scoreDesc}</span>
-              <div class="u-score-bar"><div class="u-score-fill ${cls}" style="width:${Math.max(4, Math.min(100, scorePct))}%"></div></div>
+              ${isOpt ? "" : `<div class="u-score-bar"><div class="u-score-fill ${cls}" style="width:${Math.max(4, Math.min(100, scorePct))}%"></div></div>`}
               ${c.note && c.note !== "Clear view" ? `<span style="color:#fcd34d;margin-top:2px">${c.note}</span>` : ""}
             </div>
           </div>
@@ -108,7 +108,7 @@
     if (!uTimeline || !DATA.unity || !DATA.unity.s2) return;
     uTimeline.innerHTML = DATA.unity.s2.map(c => {
       const cls = c.verdict_cls || "partial";
-      const val = cls === "miss" ? "Disturbed" : `${c.match_tank_pct}%`;
+      const val = cls === "miss" ? "Disturbed" : `#${c.rank}`;
       const shortDate = c.date.slice(0, 7);
       return `<div class="tp ${cls}">
         <div>${shortDate} · ${c.name.split(" ")[0]}</div>
@@ -221,7 +221,7 @@
     drawNSMap(c.id);
     document.querySelectorAll(".ns-card").forEach(el => el.classList.toggle("active", el.dataset.ns === c.id));
     nsSel.innerHTML = `
-      <img src="${c.img || "img/ns_chip_0.jpg"}" alt="Radar contact ${c.time}" data-zoom="1" data-cap="${c.time} (${c.rel}) · ${c.dist_km} km from ${c.site} · Est. ${c.L} m (${c.L5}–${c.L95} m) · ${c.cov_pct}% AIS coverage">
+      <img src="${c.img}" alt="Radar contact ${c.time}" data-zoom="1" data-cap="${c.time} (${c.rel}) · ${c.dist_km} km from ${c.site} · Est. ${c.L} m (${c.L5}–${c.L95} m) · ${c.cov_pct}% AIS coverage${c.note ? " · " + c.note : ""}">
       <div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
           <span class="tag ${c.dist_km <= 30 ? "mag" : "amber"}">${c.dist_km} km from ${c.site}</span>
@@ -230,18 +230,19 @@
         <h3 style="margin:2px 0;font-size:15.5px">${c.time}</h3>
         <div class="mono" style="font-size:11.8px;color:#cfe2ea">
           ${c.lat}°N, ${c.lon}°E · Est. length ~${c.L} m (${c.L5}–${c.L95} m)<br>
-          AIS coverage: ${c.cov_pct}% (${c.n_ais_nearby} vessel pings nearby) · No match
+          AIS coverage: ${c.cov_pct}% (${c.n_ais_nearby} vessel pings nearby) · ${c.note || "No match"}
         </div>
       </div>`;
   }
 
   nsGrid.innerHTML = ns.contacts.map(c => `
     <article class="ns-card" data-ns="${c.id}">
-      <img src="${c.img || "img/ns_chip_0.jpg"}" alt="Radar ${c.time}" loading="lazy">
+      <img src="${c.img}" alt="Radar ${c.time}" loading="lazy">
       <div class="ns-card-body">
         <strong>${c.dist_km} km · ${c.site}</strong>
         <div>${c.time.slice(5, 16)}</div>
         <div style="color:var(--muted)">~${c.L} m · ${c.rel}</div>
+        ${c.note ? `<div style="color:#fcd34d">${c.note}</div>` : ""}
       </div>
     </article>`).join("");
   nsGrid.querySelectorAll(".ns-card").forEach(el => el.addEventListener("click", () => {
